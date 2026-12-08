@@ -56,17 +56,30 @@ footer{background:#071b55;color:#eaf2ff;padding:30px 4%;display:flex;justify-con
 @media(max-width:1200px){.logo.original-logo{width:60px;height:60px;font-size:43px}}
 @media(max-width:520px){.logo.original-logo{width:52px;height:52px;font-size:38px}}
 
+
+/* Header dropdown chevrons, profile, login and cart controls */
+nav a.has-menu{display:inline-flex;align-items:center;gap:9px}
+nav a.has-menu:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);display:inline-block;transition:transform .2s}
+nav a.has-menu:hover:after{transform:rotate(225deg) translate(-1px,-1px)}
+.profile-link{display:grid;place-items:center;text-decoration:none}
+.profile-link svg,.cart-link svg{width:29px;height:29px;fill:none;stroke:#071c58;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cart-link{display:grid;place-items:center}
+.login-link{background:#0754e8;color:#fff;padding:11px 19px;border-radius:24px;font-size:14px;font-weight:800;box-shadow:0 5px 14px #0759e933;white-space:nowrap}
+.login-link:hover{background:#063fb7;color:white}
+@media(max-width:850px){.login-link{padding:9px 14px}.profile-link svg,.cart-link svg{width:25px;height:25px}}
+
 </style>
 </head>
 <body>
 <header class="wrap">
   <a class="brand" href="#home" aria-label="SiteMarket home"><div class="logo original-logo" aria-label="SiteMarket logo"><span class="logo-mark">S</span></div><div><div class="brand-name">Site<span>Market</span></div></div></a>
   <nav aria-label="Main navigation">
-    <a class="active" href="#home">Home</a><a href="#courses">Courses⌄</a><a href="#products">Products⌄</a><a href="#categories">Categories⌄</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="active" href="#home">Home</a><a class="has-menu" href="#courses">Courses</a><a class="has-menu" href="#products">Products</a><a class="has-menu" href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
   <form class="search" id="searchForm"><input id="searchInput" placeholder="Search products..." aria-label="Search products"><button aria-label="Search">⌕</button></form>
-  <button class="head-icon" aria-label="Account" onclick="notify('Account page can be connected next.')"><img class="header-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces&auto=format&q=85" alt="Account"></button>
-  <button class="head-icon" aria-label="Shopping cart" onclick="notify('Your cart has '+cart+' item(s).')"><img class="header-photo cart-photo" src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=220&h=220&fit=crop&crop=center&auto=format&q=85" alt="Shopping cart"><span class="count" id="cartCount">0</span></button>
+  <a class="head-icon profile-link" href="profile.html" aria-label="Profile" title="My profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.6-4.2 3.5-6.5 8-6.5s7.4 2.3 8 6.5"></path></svg></a>
+  <a class="login-link" href="login.html">Login</a>
+  <button class="head-icon cart-link" aria-label="Shopping cart" onclick="notify('Your cart has '+cart+' item(s).')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="10" cy="21" r="1.4"></circle><circle cx="18" cy="21" r="1.4"></circle></svg><span class="count" id="cartCount">0</span></button>
 </header>
 <main id="home">
 <section class="hero wrap">
