@@ -11,10 +11,10 @@ const categories = [
   ["https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=640&auto=format&fit=crop","E-books","Guides, workbooks and digital books"]
 ];
 const products = [
-  {image:"https://images.unsplash.com/photo-1558655146-d09347e92766?w=900&auto=format&fit=crop",type:"DESIGN BUNDLE",name:"Modern Brand Identity Kit",price:"₹799",rating:"★ 4.9 · 128 reviews"},
-  {image:"https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=900&auto=format&fit=crop",type:"WEBSITE TEMPLATE",name:"SaaS Landing Page UI Kit",price:"₹1,299",rating:"★ 4.8 · 94 reviews"},
-  {image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&auto=format&fit=crop",type:"ONLINE COURSE",name:"Practical AI Creator Masterclass",price:"₹1,499",rating:"★ 5.0 · 216 reviews"},
-  {image:"https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=900&auto=format&fit=crop",type:"3D ASSET",name:"Premium 3D Icon Collection",price:"₹599",rating:"★ 4.9 · 76 reviews"}
+  {slug:"modern-brand-identity-kit",image:"https://images.unsplash.com/photo-1558655146-d09347e92766?w=900&auto=format&fit=crop",type:"DESIGN BUNDLE",name:"Modern Brand Identity Kit",price:"₹799",rating:"★ 4.9 · 128 reviews"},
+  {slug:"saas-landing-page-ui-kit",image:"https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=900&auto=format&fit=crop",type:"WEBSITE TEMPLATE",name:"SaaS Landing Page UI Kit",price:"₹1,299",rating:"★ 4.8 · 94 reviews"},
+  {slug:"practical-ai-creator-masterclass",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&auto=format&fit=crop",type:"ONLINE COURSE",name:"Practical AI Creator Masterclass",price:"₹1,499",rating:"★ 5.0 · 216 reviews"},
+  {slug:"premium-3d-icon-collection",image:"https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=900&auto=format&fit=crop",type:"3D ASSET",name:"Premium 3D Icon Collection",price:"₹599",rating:"★ 4.9 · 76 reviews"}
 ];
 export default function Home() {
   return <main className="site-shell">
@@ -34,7 +34,7 @@ export default function Home() {
       <div className="category-grid">{categories.map(([image,name,count])=><Link href="/marketplace" className="category-card" key={name}><div className="category-photo"><img src={image} alt={name} loading="lazy"/></div><strong>{name}</strong><span>{count}</span></Link>)}</div>
     </section>
     <section className="section"><div className="section-head"><div><div className="section-kicker">Handpicked for you</div><h2>Trending digital products</h2><p className="muted">Discover useful resources made by independent creators.</p></div><Link href="/marketplace" className="muted">Explore all →</Link></div>
-      <div className="product-grid">{products.map((p)=><article className="product-card" key={p.name}><div className="product-art"><img src={p.image} alt={p.name} loading="lazy"/></div><div className="product-info"><div className="product-type">{p.type}</div><h3>{p.name}</h3><div className="rating">{p.rating}</div><div className="product-bottom"><span className="price">{p.price}</span><Link href="/login" className="tag">View product</Link></div></div></article>)}</div>
+      <div className="product-grid">{products.map((p)=><article className="product-card" key={p.name}><div className="product-art"><img src={p.image} alt={p.name} loading="lazy"/></div><div className="product-info"><div className="product-type">{p.type}</div><h3>{p.name}</h3><div className="rating">{p.rating}</div><div className="product-bottom"><span className="price">{p.price}</span><Link href={`/product/${p.slug}`} className="tag">View product</Link></div></div></article>)}</div>
     </section>
     <section className="section"><div className="trust-row">
       <div className="trust"><div className="trust-icon"><ShieldCheck/></div><div><strong>Secure checkout</strong><span>Protected payments and order records</span></div></div>
