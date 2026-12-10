@@ -10,9 +10,9 @@ export default function LoginPage(){
  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setMessage("");
   try{const supabase=createClient();
    if(mode==="signup"){
-    const {error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+"/auth/callback"}});
+    const {error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+"/auth/callback?next=%2Fcheckout"}});
     if(error)throw error; setMessage("Account request received. Check your email to verify your address.");
-   }else{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;location.href="/account";}
+   }else{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;const next=new URLSearchParams(window.location.search).get("next")||"/account";location.href=next.startsWith("/")&&!next.startsWith("//")?next:"/account";}
   }catch(err){setMessage(err instanceof Error?err.message:"Unable to continue. Check your Supabase setup.");}
   finally{setBusy(false);}
  }
