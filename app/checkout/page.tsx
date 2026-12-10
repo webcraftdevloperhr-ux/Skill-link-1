@@ -1,10 +1,11 @@
-"use client";
-import Link from "next/link";
-import {useEffect,useState} from "react";
-type Item={slug:string;name:string;price:number;image:string;category:string};
-export default function CheckoutPage(){
- const [items,setItems]=useState<Item[]>([]);
- useEffect(()=>{try{const cart=JSON.parse(localStorage.getItem("sitemarket_cart")||"[]");setItems(cart);}catch{setItems([]);}},[]);
- const total=items.reduce((s,p)=>s+p.price,0);
- return <main className="min-h-screen bg-[#f5f8ff] p-5 text-slate-900"><div className="max-w-3xl mx-auto"><Link href="/" className="font-black text-2xl text-blue-700">SiteMarket</Link><div className="bg-white border rounded-3xl p-6 md:p-9 mt-8"><Link href="/cart" className="text-sm text-blue-700 font-semibold">← Back to cart</Link><p className="text-xs tracking-widest text-blue-700 font-bold mt-7">CHECKOUT</p><h1 className="text-3xl font-black mt-2">Review your order</h1>{items.length===0?<div className="py-10 text-center"><p className="text-slate-500">Your cart is empty or has not loaded.</p><Link href="/marketplace" className="inline-block mt-5 bg-blue-700 text-white px-5 py-3 rounded-xl font-bold">Browse products</Link></div>:<><div className="space-y-4 mt-7">{items.map(p=><div key={p.slug} className="flex items-center gap-4 border-b pb-4"><img src={p.image} alt="" className="w-20 h-16 rounded-xl object-cover"/><div className="flex-1"><h2 className="font-bold">{p.name}</h2><p className="text-xs text-slate-500">{p.category}</p></div><b>₹{p.price.toLocaleString("en-IN")}</b></div>)}</div><div className="flex justify-between text-xl font-black mt-6"><span>Total</span><span>₹{total.toLocaleString("en-IN")}</span></div><div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 mt-7"><h2 className="font-bold text-amber-900">Payment setup pending</h2><p className="text-sm text-amber-800 mt-1">This checkout is connected to your cart, but Razorpay/Stripe and verified order creation are not configured yet. No payment will be taken here.</p></div><button disabled className="w-full rounded-xl bg-slate-300 text-slate-600 font-bold py-4 mt-5 cursor-not-allowed">Online payment not available yet</button><p className="text-xs text-slate-400 text-center mt-3">Your cart is saved in this browser. Sign-in is not required to view products or add items.</p></>}</div></div></main>;
+import { redirect } from "next/navigation";
+import CheckoutClient from "./checkout-client";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function CheckoutPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login?next=%2Fcheckout");
+  const name = typeof user.user_metadata?.display_name === "string" ? user.user_metadata.display_name : "";
+  return <CheckoutClient email={user.email ?? ""} name={name} />;
 }
