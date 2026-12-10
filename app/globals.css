@@ -256,3 +256,23 @@ tr:hover td { background:#c9a45c0c !important; }
     border-color:#806334 !important;
   }
 }
+
+/* Editorial typography system — a consistent hierarchy for every SiteMarket route */
+:root{--sm-font-display:"Manrope","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--sm-font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body,button,input,textarea,select{font-family:var(--sm-font-body)}
+h1,h2,h3,h4,h5,h6{font-family:var(--sm-font-display);font-weight:760;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.15rem,5vw,3.65rem);line-height:1.04}
+h2{font-size:clamp(1.55rem,3vw,2.25rem)}
+h3{font-size:clamp(1.08rem,2vw,1.35rem)}
+p{line-height:1.75;text-wrap:pretty}
+label{font-size:.88rem;font-weight:650;letter-spacing:.005em}
+button,a[role="button"],input[type="submit"]{font-weight:700;letter-spacing:-.01em}
+main:not(.site-shell) h1{margin-bottom:.35em}
+main:not(.site-shell) h2{margin-top:1.35em;margin-bottom:.45em}
+main:not(.site-shell) article p{max-width:72ch}
+main:not(.site-shell) p{line-height:1.8}
+main:not(.site-shell) a:not([class]){color:var(--sm-gold-hi);text-decoration-thickness:1px;text-underline-offset:3px}
+[class*="tracking-widest"]{font-weight:750;letter-spacing:.14em}
+:where(button,a,input,textarea,select){transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+::selection{background:#c9a45c55;color:#fff8e8}
+@media(max-width:640px){h1{letter-spacing:-.045em}main:not(.site-shell){padding-left:1rem;padding-right:1rem}}
