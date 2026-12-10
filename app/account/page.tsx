@@ -41,11 +41,11 @@ export default async function Account(){
         <p className="text-blue-100 mt-2">{user?.email} · Your personal marketplace account</p>
       </section>
       <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-        {[["My purchases","Your purchased resources","/account"],["Wishlist","Saved products","/marketplace"],["Become a seller","Open your creator store","/seller/register"],["Browse products","Discover new resources","/marketplace"]].map(([title,desc,href])=><Link key={title} href={href} className="bg-white border border-blue-100 rounded-2xl p-5 hover:shadow-md hover:border-blue-300 transition"><p className="font-bold text-lg">{title}</p><p className="text-sm text-slate-500 mt-2">{desc}</p><span className="text-sm text-blue-700 font-bold inline-block mt-5">View space →</span></Link>)}
+        {[["My purchases","Your purchased resources","/account"],["Wishlist","Saved products","/marketplace"],["Seller workspace","Manage your creator journey","/seller/dashboard"],["Affiliate workspace","Explore partner tools","/affiliate/dashboard"]].map(([title,desc,href])=><Link key={title} href={href} className="bg-white border border-blue-100 rounded-2xl p-5 hover:shadow-md hover:border-blue-300 transition"><p className="font-bold text-lg">{title}</p><p className="text-sm text-slate-500 mt-2">{desc}</p><span className="text-sm text-blue-700 font-bold inline-block mt-5">View space →</span></Link>)}
       </section>
       <section className="bg-white border border-blue-100 rounded-2xl p-6 mt-6">
         <h2 className="font-black text-xl">Your account</h2><p className="text-sm text-slate-500 mt-2">Keep your account up to date and discover resources for your next project.</p>
-        <div className="flex flex-wrap gap-3 mt-5"><Link href="/marketplace" className="rounded-xl bg-blue-700 text-white px-5 py-3 font-bold">Explore marketplace</Link><Link href="/seller/register" className="rounded-xl border border-blue-200 px-5 py-3 font-bold text-blue-700">Start selling</Link></div>
+        <div className="flex flex-wrap gap-3 mt-5"><Link href="/marketplace" className="rounded-xl bg-blue-700 text-white px-5 py-3 font-bold">Explore marketplace</Link><Link href="/seller/dashboard" className="rounded-xl border border-blue-200 px-5 py-3 font-bold text-blue-700">Seller workspace</Link></div>
       </section></>}
     </div>
   </main>;
