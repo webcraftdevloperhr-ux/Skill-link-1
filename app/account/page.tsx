@@ -2,9 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import type { User } from "@supabase/supabase-js";
 
 export default async function Account(){
-  let user = null;
+  let user: User | null = null;
   let connectionError = "";
   try {
     const supabase = await createClient();
