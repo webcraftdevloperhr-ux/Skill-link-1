@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="title desc">
+<title id="title">SiteMarket — Digital Product Hub</title><desc id="desc">Blue shopping bag with a white S and golden upward arrow beside the SiteMarket wordmark.</desc>
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12b9ff"/><stop offset=".48" stop-color="#0758ec"/><stop offset="1" stop-color="#071c83"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff09a"/><stop offset=".35" stop-color="#ffbd16"/><stop offset="1" stop-color="#f07800"/></linearGradient>
+ <linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#071b68"/><stop offset=".55" stop-color="#075bff"/><stop offset="1" stop-color="#092b9a"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#shadow)">
+ <path d="M63 79 Q65 68 80 68 H197 Q211 68 215 82 L235 210 Q237 224 222 226 H43 Q29 224 32 209 Z" fill="url(#blue)" stroke="#147dff" stroke-width="5"/>
+ <path d="M91 81 V52 C91 14 161 14 161 52 V81" fill="none" stroke="#0753dc" stroke-width="15" stroke-linecap="round"/>
+ <path d="M91 81 V52 C91 14 161 14 161 52 V81" fill="none" stroke="#19aaff" stroke-width="5" stroke-linecap="round"/>
+ <path d="M124 107 C93 108 84 126 94 141 C103 153 145 149 146 168 C147 187 107 190 79 181 L66 207 C112 222 177 204 179 170 C182 136 132 140 126 128 C122 120 139 115 165 121 L176 98 C159 103 141 106 124 107Z" fill="#fff"/>
+ <path d="M14 184 C47 228 143 218 222 141 L218 120 L259 105 L251 160 L237 149 C160 234 54 252 9 204Z" fill="url(#gold)" stroke="#ffdc66" stroke-width="4" stroke-linejoin="round"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="800">
+ <text x="280" y="145" font-size="91" fill="url(#word)" letter-spacing="-4">SiteMarket</text>
+ <circle cx="357" cy="47" r="13" fill="url(#gold)"/>
+ <path d="M280 179 H333" stroke="#075bff" stroke-width="5" stroke-linecap="round"/>
+ <text x="345" y="190" font-size="31" fill="#092b86" letter-spacing="2">Digital Product Hub</text>
+ <path d="M675 179 H735" stroke="#075bff" stroke-width="5" stroke-linecap="round"/>
+</g></svg>
