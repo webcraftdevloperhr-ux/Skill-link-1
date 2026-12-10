@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Search, ShoppingCart, UserRound, ShieldCheck, Download, Headphones, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Search, ShoppingCart, UserRound, ShieldCheck, Download, Headphones } from "lucide-react";
 
 const categories = [
   ["🎨","Design Assets","2,400+ products"],["📚","Courses & Learning","850+ products"],["🧩","Templates","1,200+ products"],
@@ -15,7 +16,7 @@ export default function Home() {
   return <main className="site-shell">
     <div className="top-strip">WELCOME TO THE DIGITAL PRODUCT HUB · DISCOVER SOMETHING GREAT TODAY</div>
     <header className="nav-wrap"><nav className="nav">
-      <Link href="/" className="brand"><span className="brand-mark"><Sparkles size={19}/></span>SiteMarket</Link>
+      <Link href="/" className="brand" aria-label="SiteMarket home"><Image src="/sitemarket-logo.svg" alt="SiteMarket — Digital Product Hub" width={250} height={82} priority style={{width:"250px",height:"auto"}} /></Link>
       <label className="search"><Search size={18}/><input aria-label="Search products" placeholder="Search digital products, courses, templates..."/></label>
       <div className="nav-actions"><Link className="icon-link" href="/cart"><ShoppingCart size={19}/><span>Cart</span></Link><Link className="icon-link" href="/login"><UserRound size={19}/><span>Sign in</span></Link><Link className="pill-btn" href="/seller/register">Start selling</Link></div>
     </nav></header>
@@ -37,6 +38,6 @@ export default function Home() {
       <div className="trust"><div className="trust-icon"><Headphones/></div><div><strong>Creator support</strong><span>Help when you need it</span></div></div>
     </div></section>
     <section className="section"><div className="cta-band"><div><h2>Have something valuable to share?</h2><p>Build your storefront and reach customers around the world.</p></div><Link href="/seller/register" className="btn-white">Open your seller account <ArrowRight size={17} style={{verticalAlign:"middle",marginLeft:8}}/></Link></div></section>
-    <footer className="footer"><div className="footer-inner"><div><div className="brand" style={{color:"white"}}><span className="brand-mark"><Sparkles size={19}/></span>SiteMarket</div><p style={{maxWidth:360,lineHeight:1.7,color:"#aebfe2",fontSize:13}}>A home for digital products, independent creators and curious minds.</p><small>© {new Date().getFullYear()} SiteMarket. All rights reserved.</small></div><div><strong>Explore</strong><p><Link href="/marketplace">Marketplace</Link></p><p><Link href="/categories">Categories</Link></p><p><Link href="/seller/register">Sell on SiteMarket</Link></p></div><div><strong>Help & policies</strong><p><Link href="/help">Help centre</Link></p><p><Link href="/legal/privacy">Privacy policy</Link></p><p><Link href="/legal/terms">Terms of service</Link></p></div></div></footer>
+    <footer className="footer"><div className="footer-inner"><div><Link href="/" className="brand" aria-label="SiteMarket home"><Image src="/sitemarket-logo.svg" alt="SiteMarket — Digital Product Hub" width={220} height={72} style={{width:"220px",height:"auto"}} /></Link><p style={{maxWidth:360,lineHeight:1.7,color:"#aebfe2",fontSize:13}}>A home for digital products, independent creators and curious minds.</p><small>© {new Date().getFullYear()} SiteMarket. All rights reserved.</small></div><div><strong>Explore</strong><p><Link href="/marketplace">Marketplace</Link></p><p><Link href="/categories">Categories</Link></p><p><Link href="/seller/register">Sell on SiteMarket</Link></p></div><div><strong>Help & policies</strong><p><Link href="/help">Help centre</Link></p><p><Link href="/legal/privacy">Privacy policy</Link></p><p><Link href="/legal/terms">Terms of service</Link></p></div></div></footer>
   </main>;
 }
