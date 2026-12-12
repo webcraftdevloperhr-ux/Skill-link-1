@@ -79,3 +79,12 @@
 @media(max-width:620px){.sm-shop-header{height:auto}.sm-shop-header-inner{padding:12px 15px;flex-wrap:wrap}.sm-shop-nav{order:3;flex-basis:100%;justify-content:center;border-top:1px solid #eef2f7;padding-top:10px;gap:26px}.sm-shop-back{margin-left:auto}.sm-shop-container{padding:22px 14px 56px}.sm-cart-hero,.sm-wishlist-hero{min-height:165px;padding:26px 22px;border-radius:16px}.sm-cart-hero-count{min-width:75px;min-height:78px}.sm-cart-hero-count span{font-size:28px}.sm-cart-hero-count small{font-size:8px}.sm-cart-orb{right:50px;opacity:.6}.sm-wishlist-heart{right:90px;top:50px;width:75px;height:75px;opacity:.24}.sm-cart-item{gap:11px;padding:10px;align-items:flex-start}.sm-cart-item-image{width:86px;height:88px}.sm-cart-item-info h3{font-size:12px}.sm-cart-item-meta{gap:8px}.sm-cart-item-meta span{font-size:9px}.sm-cart-item-price{font-size:12px}.sm-cart-list-bottom{align-items:flex-start;flex-direction:column}.sm-shop-empty{min-height:330px;margin-top:18px;padding:34px 19px}.sm-shop-empty h2{font-size:21px}.sm-wishlist-toolbar{align-items:flex-start;flex-direction:column}.sm-wishlist-toolbar .sm-shop-primary{width:100%}.sm-wishlist-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sm-wishlist-photo{height:130px}.sm-wishlist-info{padding:11px}.sm-wishlist-info h3{font-size:12px}.sm-wishlist-bottom strong{font-size:14px}.sm-shop-toast{right:12px;bottom:12px}}
 @media(max-width:390px){.sm-shop-nav{gap:15px}.sm-shop-nav a{font-size:10px}.sm-wishlist-grid{grid-template-columns:1fr}.sm-cart-item-image{width:72px;height:76px}.sm-cart-item-price{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.sm-shop-page *, .sm-shop-page *::before,.sm-shop-page *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Lightweight CSS reveal animations (no animation runtime dependency) */
+@keyframes smPageReveal{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.sm-enter{animation:smPageReveal .38s ease-out both}
+.sm-cart-item{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.sm-cart-item:hover{transform:translateY(-2px)}
+.sm-shop-empty-icon{animation:smFloat 4s ease-in-out infinite}
+@keyframes smFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.sm-enter,.sm-shop-empty-icon{animation:none!important}.sm-cart-item,.sm-wishlist-card{transition:none!important}}
