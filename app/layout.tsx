@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./auth-pages.css";
 import "./cart-wishlist.css";
+import "./dashboard-product.css";
 
 export const metadata: Metadata = {
   title: { default: "SiteMarket — Digital Product Hub", template: "%s | SiteMarket" },
