@@ -2,51 +2,29 @@ import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import type { User } from "@supabase/supabase-js";
+import { LayoutDashboard, ShoppingBag, Heart, Store, Settings, LogOut, Compass, Download, ArrowUpRight, UserRound, ShieldCheck } from "lucide-react";
 
 export default async function Account(){
-  let user: User | null = null;
-  let connectionError = "";
-  try {
-    const supabase = await createClient();
-    const { data, error } = await supabase.auth.getUser();
-    if (error) connectionError = error.message;
-    user = data?.user ?? null;
-  } catch (error) {
-    connectionError = error instanceof Error ? error.message : "Could not connect to the account service.";
-  }
-
-  if (!user && !connectionError) redirect("/login");
-  const displayName = typeof user?.user_metadata?.display_name === "string" ? user.user_metadata.display_name : "";
-  const firstName = displayName.trim().split(/\s+/)[0] || "there";
-
-  return <main className="min-h-screen bg-[#f4f7ff]">
-    <header className="bg-white border-b border-blue-100">
-      <div className="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-        <Link href="/" aria-label="SiteMarket home"><Image src="/sitemarket-logo.svg" alt="SiteMarket — Digital Product Hub" width={210} height={70} priority style={{width:210,height:"auto"}} /></Link>
-        <div className="flex gap-4 items-center text-sm font-semibold"><Link href="/marketplace" className="text-slate-600 hover:text-blue-700">Marketplace</Link>{user ? <form action="/auth/signout" method="post"><button className="text-red-600">Sign out</button></form> : <Link href="/login" className="text-blue-700">Sign in</Link>}</div>
-      </div>
-    </header>
-    <div className="max-w-6xl mx-auto p-5 md:p-8">
-      {connectionError ? <section className="max-w-2xl mx-auto mt-12 bg-white border border-amber-200 rounded-3xl p-7 shadow-sm">
-        <p className="text-xs tracking-widest font-bold text-amber-700">ACCOUNT CONNECTION ISSUE</p>
-        <h1 className="text-2xl font-black mt-3">We couldn’t load your account</h1>
-        <p className="text-slate-600 mt-2">Your account page is available, but we couldn’t verify your sign-in session with the account service.</p>
-        <p className="text-sm bg-amber-50 text-amber-900 rounded-xl p-3 mt-4 break-words">{connectionError}</p>
-        <p className="text-sm text-slate-500 mt-4">Please check that the Supabase project is active and that NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are set correctly in Vercel for Production. After changing them, redeploy the site.</p>
-        <div className="flex gap-3 mt-6"><Link href="/account" className="rounded-xl bg-blue-700 text-white px-5 py-3 font-bold">Try again</Link><Link href="/login" className="rounded-xl border px-5 py-3 font-bold">Back to sign in</Link></div>
-      </section> : <><section className="rounded-3xl p-7 md:p-9 text-white" style={{background:"linear-gradient(120deg,#10265b,#2457d6)"}}>
-        <p className="text-xs tracking-[.2em] font-bold text-cyan-200">YOUR SITEmARKET SPACE</p>
-        <h1 className="text-3xl md:text-4xl font-black mt-3">Welcome back, {firstName}.</h1>
-        <p className="text-blue-100 mt-2">{user?.email} · Your personal marketplace account</p>
-      </section>
-      <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-        {[["My purchases","Your purchased resources","/account"],["Wishlist","Saved products","/marketplace"],["Seller workspace","Manage your creator journey","/seller/dashboard"],["Affiliate workspace","Explore partner tools","/affiliate/dashboard"]].map(([title,desc,href])=><Link key={title} href={href} className="bg-white border border-blue-100 rounded-2xl p-5 hover:shadow-md hover:border-blue-300 transition"><p className="font-bold text-lg">{title}</p><p className="text-sm text-slate-500 mt-2">{desc}</p><span className="text-sm text-blue-700 font-bold inline-block mt-5">View space →</span></Link>)}
-      </section>
-      <section className="bg-white border border-blue-100 rounded-2xl p-6 mt-6">
-        <h2 className="font-black text-xl">Your account</h2><p className="text-sm text-slate-500 mt-2">Keep your account up to date and discover resources for your next project.</p>
-        <div className="flex flex-wrap gap-3 mt-5"><Link href="/marketplace" className="rounded-xl bg-blue-700 text-white px-5 py-3 font-bold">Explore marketplace</Link><Link href="/seller/dashboard" className="rounded-xl border border-blue-200 px-5 py-3 font-bold text-blue-700">Seller workspace</Link></div>
-      </section></>}
-    </div>
-  </main>;
+ const supabase=await createClient();
+ const {data,error}=await supabase.auth.getUser();
+ if(error||!data.user) redirect("/login?next=%2Faccount");
+ const name=typeof data.user.user_metadata?.display_name==="string"?data.user.user_metadata.display_name:"Member";
+ const first=name.trim().split(/\\s+/)[0]||"Member";
+ const links=[[ "Overview","/account",LayoutDashboard],[ "My purchases","/account#purchases",ShoppingBag],[ "Wishlist","/wishlist",Heart],[ "Seller workspace","/seller/dashboard",Store],[ "Explore marketplace","/marketplace",Compass]] as const;
+ return <main className="sm-customer-dashboard">
+  <aside className="sm-customer-sidebar"><Link href="/" className="sm-customer-logo"><Image src="/sitemarket-logo.svg" alt="SiteMarket" width={180} height={45} priority/></Link><p className="sm-customer-label">MY WORKSPACE</p>{links.map(([label,href,Icon],i)=><Link key={label} href={href} className={i===0?"sm-customer-nav active":"sm-customer-nav"}><Icon size={17}/>{label}</Link>)}<div className="sm-customer-side-bottom"><Link href="/help" className="sm-customer-nav"><Settings size={17}/>Help & settings</Link><form action="/auth/signout" method="post"><button className="sm-customer-nav"><LogOut size={17}/>Sign out</button></form></div></aside>
+  <div className="sm-customer-main"><header className="sm-customer-topbar"><span>My workspace <b>/ Overview</b></span><div><Link href="/marketplace">Continue shopping <ArrowUpRight size={15}/></Link><span className="sm-customer-avatar">{first.slice(0,1).toUpperCase()}</span></div></header>
+   <div className="sm-customer-content"><section className="sm-customer-welcome"><div><span>YOUR SITEMARKET ACCOUNT</span><h1>Welcome back, {first}.</h1><p>Your digital collection, saved picks and creator tools — all in one place.</p><small><ShieldCheck size={14}/> Signed in as {data.user.email}</small></div><div className="sm-customer-welcome-art"><UserRound size={54}/></div></section>
+    <div className="sm-customer-section-title"><div><span>QUICK ACCESS</span><h2>Your workspace</h2></div><p>Pick up where you left off</p></div>
+    <section className="sm-customer-cards">
+     <Link href="/account#purchases" className="sm-customer-card"><span className="sm-customer-card-icon"><ShoppingBag size={21}/></span><h3>My purchases</h3><p>View your order history and purchased digital resources.</p><b>View purchases <ArrowUpRight size={14}/></b></Link>
+     <Link href="/wishlist" className="sm-customer-card"><span className="sm-customer-card-icon orange"><Heart size={21}/></span><h3>Wishlist</h3><p>Return to products you have saved for later.</p><b>Open wishlist <ArrowUpRight size={14}/></b></Link>
+     <Link href="/seller/dashboard" className="sm-customer-card"><span className="sm-customer-card-icon"><Store size={21}/></span><h3>Seller workspace</h3><p>Explore your creator tools and seller onboarding.</p><b>Open workspace <ArrowUpRight size={14}/></b></Link>
+    </section>
+    <section className="sm-customer-purchases" id="purchases"><div><span>YOUR LIBRARY</span><h2>Purchased products</h2><p>Once an order is confirmed, your digital downloads will appear here.</p></div><div className="sm-customer-empty"><span><Download size={25}/></span><strong>Your library is ready for your first purchase</strong><p>Discover e-books, graphics, website resources and templates from the marketplace.</p><Link href="/marketplace">Explore products <ArrowUpRight size={15}/></Link></div></section>
+    <section className="sm-customer-bottom"><div><h2>Find something useful for your next project.</h2><p>Browse curated digital products and creator resources.</p></div><Link href="/best-deals">Explore best deals <ArrowUpRight size={16}/></Link></section>
+    <footer className="sm-customer-footer">© {new Date().getFullYear()} SiteMarket <span>Customer workspace</span></footer>
+   </div>
+  </div>
+ </main>;
 }
