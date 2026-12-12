@@ -18,7 +18,7 @@ const products = [
 ];
 export default function Home() {
   return <main className="site-shell">
-    <div className="top-strip">THE DIGITAL PRODUCT HUB · MADE FOR PEOPLE WHO CREATE</div>
+    <div className="top-strip">THE DIGITAL PRODUCT HUB · DISCOVER. CREATE. SELL.</div>
     <header className="nav-wrap"><nav className="nav">
       <Link href="/" className="brand" aria-label="SiteMarket home"><Image src="/sitemarket-logo.svg" alt="SiteMarket — Digital Product Hub" width={250} height={82} priority style={{width:"250px",height:"auto"}} /></Link>
       <label className="search"><Search size={18}/><input aria-label="Search products" placeholder="Search digital products, courses, templates..."/></label>
@@ -26,7 +26,7 @@ export default function Home() {
     </nav></header>
     <section className="hero"><div className="hero-panel"><div className="hero-copy">
       <span className="eyebrow">CURATED TOOLS FOR YOUR NEXT BIG IDEA</span>
-      <h1>Find the tools to <span style={{color:"#72e7f0"}}>make it happen.</span></h1>
+      <h1>Find the tools to <span style={{color:"#ffb15c"}}>make it happen.</span></h1>
       <p>From practical courses to standout creative assets, discover digital resources that help you learn, create and move your ideas forward.</p>
       <div className="hero-cta"><Link href="/marketplace" className="btn-white">Explore marketplace <ArrowRight size={17} style={{verticalAlign:"middle",marginLeft:8}}/></Link><Link href="/seller/register" className="btn-glass">Become a seller</Link></div>
     </div><div className="hero-orbit" aria-hidden="true"><div className="orbit-core">S</div></div></div></section>

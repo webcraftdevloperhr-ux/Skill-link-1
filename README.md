@@ -34,3 +34,10 @@ Review and apply `supabase/migrations/0001_sitemarket_core.sql` only to the new 
 
 ## Deployment
 Import this repository into Vercel, configure the same environment variables, deploy a preview, run database migrations against the dedicated SiteMarket Supabase project, then validate auth, RLS and payment webhooks before production.
+
+
+## Phase 1 — Blue + Orange foundation
+- Existing `main` was inspected before changes; implementation is isolated on `phase-1-blue-orange`.
+- Storefront theme updated to professional blue and orange with light surfaces, responsive layout and reduced-motion support.
+- Existing Supabase project URL remains configured in `.env.example`; credentials must be supplied through Vercel/local environment variables, not committed.
+- No database migration was applied during Phase 1. The existing Supabase project's schema must be inspected before applying or changing migrations.
