@@ -11,7 +11,7 @@ type Feedback = { type: "success" | "error"; text: string } | null;
 
 function safeNextPath() {
   const requested = new URLSearchParams(window.location.search).get("next") || "/account";
-  return requested.startsWith("/") && !requested.startsWith("//") ? requested : "/account";
+  return requested.startsWith("/") && !requested.startsWith("//") && !requested.includes("\\\\") ? requested : "/account";
 }
 
 export default function LoginPage() {
