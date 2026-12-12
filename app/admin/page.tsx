@@ -1,72 +1,21 @@
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-
-export default async function AdminDashboard() {
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) redirect("/login?next=%2Fadmin");
-
-  const { data: roles, error: roleError } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", data.user.id);
-
-  const isAdmin = !roleError && (roles ?? []).some(
-    (entry) => entry.role === "admin" || entry.role === "super_admin"
-  );
-
-  if (!isAdmin) {
-    return (
-      <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e5]">
-        <div className="mx-auto max-w-3xl rounded-3xl border border-[#c5a15a55] bg-[#141414] p-7 md:p-10">
-          <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#d6b66f]">SiteMarket · Administration</p>
-          <h1 className="mt-4 text-3xl font-black md:text-4xl">Admin access restricted</h1>
-          <p className="mt-4 leading-7 text-[#b8b0a2]">This signed-in account does not have an administrator role.</p>
-          <div className="mt-7 rounded-2xl border border-[#c5a15a33] bg-[#201a10] p-5">
-            <h2 className="font-bold text-[#e4c47b]">Protected workspace</h2>
-            <p className="mt-2 text-sm leading-7 text-[#c7bdab]">Administrator access is checked against the server-managed user_roles table. A profile field or browser-side UID cannot grant admin permissions.</p>
-          </div>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/account" className="rounded-xl bg-[#d6b66f] px-5 py-3 font-bold text-[#17130b]">Back to my account</Link>
-            <Link href="/marketplace" className="rounded-xl border border-[#c5a15a55] px-5 py-3 font-bold text-[#e4c47b]">Visit marketplace</Link>
-          </div>
-        </div>
-      </main>
-    );
-  }
-
-  const modules = [
-    ["Customers & accounts", "Review customer accounts and account status."],
-    ["Seller verification", "Review seller applications before marketplace access."],
-    ["Products & categories", "Moderate listings and organize the catalogue."],
-    ["Orders & payments", "Review order and payment records after secure payment integration."],
-    ["Affiliates & commissions", "Manage partner approvals and commission rules."],
-    ["Payout requests", "Review payout requests with an auditable approval process."],
-    ["Support & content", "Manage customer support and storefront content."],
-    ["Reports & settings", "Review marketplace activity and platform configuration."]
-  ];
-
-  return (
-    <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e5]">
-      <div className="mx-auto max-w-6xl">
-        <header className="rounded-3xl border border-[#c5a15a55] bg-[#141414] p-7 md:p-10">
-          <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#d6b66f]">SiteMarket · Secure administration</p>
-          <h1 className="mt-4 text-3xl font-black md:text-5xl">Admin workspace</h1>
-          <p className="mt-3 text-[#b8b0a2]">Signed in as {data.user.email || "SiteMarket administrator"}.</p>
-          <p className="mt-5 rounded-2xl border border-[#c5a15a33] bg-[#201a10] p-4 text-sm leading-7 text-[#e4c47b]">Your administrator role has been verified. The modules below are workspace entry points; operational management actions will activate as their secure backend workflows are implemented.</p>
-        </header>
-        <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {modules.map(([title, description]) => (
-            <article key={title} className="rounded-2xl border border-[#c5a15a33] bg-[#141414] p-5">
-              <h2 className="font-bold text-[#e4c47b]">{title}</h2>
-              <p className="mt-2 text-sm leading-6 text-[#b8b0a2]">{description}</p>
-              <span className="mt-4 inline-flex rounded-full border border-[#c5a15a44] px-3 py-1 text-xs text-[#d6b66f]">Backend setup pending</span>
-            </article>
-          ))}
-        </section>
-        <div className="mt-8"><Link href="/account" className="inline-flex rounded-xl bg-[#d6b66f] px-5 py-3 font-bold text-[#17130b]">Back to account</Link></div>
-      </div>
-    </main>
-  );
+import { Activity,ArrowUpRight,BadgeCheck,BarChart3,Boxes,ChevronRight,CircleHelp,FileText,LayoutDashboard,LogOut,Package,Settings,ShieldCheck,ShoppingBag,Store,Users,Wallet } from "lucide-react";
+export default async function AdminDashboard(){
+ const supabase=await createClient();const {data,error}=await supabase.auth.getUser();if(error||!data.user)redirect("/login?next=%2Fadmin");
+ const {data:roles,error:roleError}=await supabase.from("user_roles").select("role").eq("user_id",data.user.id);
+ const isAdmin=!roleError&&(roles??[]).some(entry=>entry.role==="admin"||entry.role==="super_admin");
+ if(!isAdmin)return <main className="sm-admin-page"><div className="sm-admin-restricted"><span className="sm-admin-lock"><ShieldCheck size={28}/></span><p className="sm-admin-kicker">SITEMARKET · ADMINISTRATION</p><h1>Admin access restricted</h1><p>This signed-in account does not have an administrator role. Access is verified on the server and cannot be granted from the browser.</p><div><Link href="/account">Back to my account</Link><Link href="/marketplace">Visit marketplace</Link></div></div></main>;
+ const modules=[["Customers & accounts","Review customer accounts and account status.",Users],["Seller verification","Review seller applications before marketplace access.",BadgeCheck],["Products & categories","Moderate listings and organize the catalogue.",Package],["Orders & payments","Review orders after secure payment integration.",ShoppingBag],["Affiliates & commissions","Manage partner approvals and commission rules.",Activity],["Payout requests","Review payout requests with an auditable approval process.",Wallet],["Support & content","Manage support and storefront content.",FileText],["Reports & settings","Review marketplace activity and configuration.",Settings]];
+ return <main className="sm-admin-page"><aside className="sm-admin-sidebar"><Link href="/" className="sm-admin-logo"><Image src="/sitemarket-logo.svg" alt="SiteMarket" width={180} height={42} priority/></Link><p className="sm-admin-nav-label">ADMIN PANEL</p><Link href="/admin" className="sm-admin-nav active"><LayoutDashboard size={17}/> Overview</Link>{modules.map(([name,,Icon])=>{const I=Icon as typeof Users;return <a key={name as string} href="#admin-modules" className="sm-admin-nav"><I size={17}/>{name as string}</a>})}<div className="sm-admin-side-bottom"><Link href="/help" className="sm-admin-nav"><CircleHelp size={17}/> Help centre</Link><form action="/auth/signout" method="post"><button className="sm-admin-nav"><LogOut size={17}/> Sign out</button></form></div></aside>
+ <div className="sm-admin-main"><header className="sm-admin-topbar"><span>Administration / Overview</span><div><span className="sm-admin-role"><ShieldCheck size={14}/> Verified administrator</span><span className="sm-admin-avatar">{(data.user.email?.[0]||"A").toUpperCase()}</span></div></header>
+ <div className="sm-admin-content"><section className="sm-admin-welcome"><div><p className="sm-admin-kicker">SITEMARKET · SECURE CONTROL CENTRE</p><h1>Admin workspace<span>.</span></h1><p>Manage your marketplace operations from one organized place.</p><small>Signed in as {data.user.email||"SiteMarket administrator"}</small></div><div className="sm-admin-welcome-icon"><LayoutDashboard size={56}/></div></section>
+ <div className="sm-admin-section-title"><div><span>PLATFORM STATUS</span><h2>Marketplace overview</h2></div><span className="sm-admin-note">Backend data not connected</span></div>
+ <section className="sm-admin-stats">{[["Total users","—",Users],["Active sellers","—",Store],["Live products","—",Package],["Orders","—",ShoppingBag],["Gross sales","—",BarChart3],["Payout queue","—",Wallet]].map(([label,value,Icon])=>{const I=Icon as typeof Users;return <article key={label as string}><span><I size={18}/></span><small>{label as string}</small><strong>{value as string}</strong><em>Awaiting verified database</em></article>})}</section>
+ <section className="sm-admin-notice"><ShieldCheck size={20}/><div><strong>Secure administration enabled</strong><p>Your admin role was verified against the server-managed user_roles table. Operational controls will activate when their database workflows are connected.</p></div></section>
+ <div className="sm-admin-section-title" id="admin-modules"><div><span>MANAGEMENT AREAS</span><h2>Manage your marketplace</h2></div><span className="sm-admin-note">8 workspace modules</span></div>
+ <section className="sm-admin-modules">{modules.map(([name,description,Icon],i)=>{const I=Icon as typeof Users;return <article key={name as string}><div className="sm-admin-module-head"><span><I size={20}/></span><small>0{i+1}</small></div><h3>{name as string}</h3><p>{description as string}</p><div className="sm-admin-module-foot"><span>Setup pending</span><ChevronRight size={16}/></div></article>})}</section>
+ <footer className="sm-work-footer">© {new Date().getFullYear()} SiteMarket <span>Administrator workspace</span></footer></div></div></main>;
 }
