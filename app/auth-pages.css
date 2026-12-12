@@ -1,0 +1,56 @@
+
+/* SiteMarket authentication pages — simple blue and orange system */
+.sm-auth-page{min-height:100vh;display:flex;flex-direction:column;background:#f5f8ff!important;color:#172b4d!important}
+.sm-auth-header{height:76px;background:#fff;border-bottom:1px solid #e2eaf6}
+.sm-auth-header-inner{max-width:1180px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sm-auth-logo{display:block;width:205px!important;height:auto!important;max-height:48px;object-fit:contain;object-position:left center}
+.sm-auth-back{display:inline-flex;align-items:center;gap:7px;color:#475569;font-size:13px;font-weight:700}
+.sm-auth-main{width:100%;max-width:1120px;margin:auto;padding:46px 22px;display:grid;grid-template-columns:.92fr 1.08fr;align-items:stretch;gap:34px}
+.sm-auth-story{min-height:590px;position:relative;overflow:hidden;border-radius:23px;padding:38px 39px 32px;color:#fff;background:linear-gradient(145deg,#103a8c 0%,#1e5fd0 55%,#347ff0 100%);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.sm-auth-story:before{content:"";position:absolute;z-index:-1;width:390px;height:390px;border:1px solid #ffffff27;border-radius:50%;right:-165px;top:15px;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff06}
+.sm-auth-story-top{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:1.4px;color:#e5efff}
+.sm-auth-mark{width:39px;height:39px;border-radius:12px;background:#ffffff20;display:grid;place-items:center;color:#fff}
+.sm-auth-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#ffd4a6}
+.sm-auth-story h1{margin:16px 0 0;color:#fff;font-size:clamp(40px,4.5vw,58px);font-weight:850;line-height:1.05;letter-spacing:-2px}
+.sm-auth-story h1 span{color:#ffad59}
+.sm-auth-story-copy{max-width:360px;color:#e5efff;font-size:15px;line-height:1.8;margin-top:18px}
+.sm-auth-trust{display:flex;flex-direction:column;gap:12px;color:#eaf2ff;font-size:12px;font-weight:650}
+.sm-auth-trust span{display:flex;align-items:center;gap:9px}
+.sm-auth-decoration{position:absolute;z-index:-1;border-radius:18px;border:1px solid #ffffff35;background:linear-gradient(145deg,#ffffff24,#ffffff08);transform:rotate(-12deg)}
+.sm-auth-decoration-one{width:120px;height:120px;right:48px;bottom:115px}
+.sm-auth-decoration-two{width:62px;height:62px;right:170px;bottom:45px;border-color:#ffca8c70;background:#ff9a3d30;transform:rotate(18deg)}
+.sm-auth-form-wrap{display:flex;align-items:center;justify-content:center}
+.sm-auth-card{width:100%;max-width:470px;padding:34px 36px;background:#fff;border:1px solid #e2eaf6;border-radius:22px;box-shadow:0 16px 50px #173d780d}
+.sm-auth-mobile-logo{display:none}
+.sm-auth-kicker{margin:0;color:#e87512;font-size:10px;letter-spacing:1.7px;font-weight:850}
+.sm-auth-card h2,.sm-auth-card h1{margin:9px 0 0;color:#172b4d;font-size:30px;font-weight:850;line-height:1.15;letter-spacing:-.9px}
+.sm-auth-description{margin:10px 0 0;color:#64748b;font-size:13px;line-height:1.7}
+.sm-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#f1f5fb;border-radius:11px;padding:5px;margin-top:25px}
+.sm-auth-tabs button{height:38px;border:0;border-radius:8px;background:transparent;color:#64748b;font-size:12px;font-weight:750;cursor:pointer}
+.sm-auth-tabs button.active{background:#fff;color:#1857c9;box-shadow:0 2px 8px #172b4d12}
+.sm-auth-fields{display:flex;flex-direction:column;gap:16px;margin-top:23px}
+.sm-auth-fields label{display:flex;flex-direction:column;gap:8px;color:#263c5d;font-size:12px;font-weight:750}
+.sm-auth-input{min-height:47px;display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid #dbe4f1;border-radius:10px;background:#fff;color:#8a97aa;transition:border-color .2s,box-shadow .2s}
+.sm-auth-input:focus-within{border-color:#4c83dc;box-shadow:0 0 0 3px #2563eb14}
+.sm-auth-input input{width:100%;min-width:0;min-height:44px;border:0!important;outline:0!important;background:transparent!important;color:#172b4d!important;padding:0!important;font-size:13px!important;box-shadow:none!important}
+.sm-auth-input input::placeholder{color:#9aa6b7}
+.sm-auth-eye{display:grid;place-items:center;flex:0 0 auto;border:0;background:transparent!important;color:#78869a!important;padding:3px;cursor:pointer}
+.sm-auth-forgot-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:-5px;color:#94a0b0;font-size:11px}
+.sm-auth-forgot-row button{padding:0;border:0;background:transparent;color:#1857c9;font-size:11px;font-weight:750;cursor:pointer}
+.sm-auth-submit{width:100%;height:48px;border:0;border-radius:10px;background:linear-gradient(110deg,#1857c9,#2e70dc)!important;color:#fff!important;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #1857c926;transition:transform .2s,box-shadow .2s}
+.sm-auth-submit:hover{transform:translateY(-1px);box-shadow:0 12px 22px #1857c933}
+.sm-auth-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.sm-auth-feedback{display:flex;align-items:flex-start;gap:8px;margin:15px 0 0;padding:12px 13px;border-radius:10px;font-size:12px;line-height:1.6}
+.sm-auth-feedback.success{background:#ecfdf3;color:#137344;border:1px solid #c8f0d8}
+.sm-auth-feedback.error{background:#fff3f0;color:#b93827;border:1px solid #ffd5ce}
+.sm-auth-back-login{display:inline-flex;align-items:center;gap:7px;margin-top:16px;border:0;background:transparent;color:#1857c9;font-size:12px;font-weight:750;cursor:pointer}
+.sm-auth-legal{margin-top:23px;color:#8a97aa;font-size:10px;line-height:1.7}
+.sm-auth-legal a{color:#1857c9;text-decoration:underline;text-underline-offset:2px}
+.sm-auth-footer{padding:14px 20px 20px;text-align:center;color:#94a3b8;font-size:11px}
+.sm-reset-wrap{flex:1;display:grid;place-items:center;padding:42px 18px}
+.sm-reset-card{max-width:460px}
+.sm-reset-icon{width:48px;height:48px;border-radius:14px;background:#fff0df;color:#e87512;display:grid;place-items:center;margin-bottom:20px}
+.sm-reset-status{margin-top:22px;color:#64748b;font-size:13px}
+.sm-reset-request{display:inline-block;margin-top:16px;color:#1857c9;font-size:12px;font-weight:750}
+@media(max-width:800px){.sm-auth-main{max-width:560px;grid-template-columns:1fr;padding-top:30px;padding-bottom:30px}.sm-auth-story{display:none}.sm-auth-form-wrap{width:100%}.sm-auth-mobile-logo{display:block;margin-bottom:24px}.sm-auth-header-inner{padding:0 18px}}
+@media(max-width:480px){.sm-auth-header{height:66px}.sm-auth-logo{width:170px!important;max-height:41px}.sm-auth-back{font-size:11px}.sm-auth-main{padding:18px 13px 26px}.sm-auth-card{padding:25px 21px;border-radius:17px}.sm-auth-card h2,.sm-auth-card h1{font-size:26px}.sm-auth-mobile-logo{margin-bottom:20px}.sm-auth-legal{margin-top:19px}}
