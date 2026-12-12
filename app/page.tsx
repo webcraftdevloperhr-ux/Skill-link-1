@@ -19,7 +19,7 @@ export default function Home() {
   return <main className="site-shell market-home">
     <div className="market-topline"><div className="market-top-inner"><span>✦ Digital products for creators and businesses</span><div><Link href="/help">Help Center</Link><Link href="/seller/register">Sell on SiteMarket</Link></div></div></div>
     <header className="market-header"><div className="market-head-inner">
-      <Link href="/" className="market-brand"><Image src="/sitemarket-logo.svg" alt="SiteMarket" width={190} height={58} priority style={{width:190,height:"auto"}}/></Link>
+      <Link href="/" className="market-brand"><Image src="/sitemarket-logo.svg" alt="SiteMarket" width={220} height={44} priority style={{width:220,height:"auto"}}/></Link>
       <form action="/marketplace" className="market-search"><select aria-label="Search category" name="category"><option value="">All</option><option>Templates</option><option>Courses</option><option>Graphics</option></select><input name="q" placeholder="Search for digital products, templates, courses..." aria-label="Search products"/><button aria-label="Search"><Search size={20}/></button></form>
       <div className="market-tools"><Link href="/login"><UserRound/><span>Account</span></Link><Link href="/wishlist" aria-label="Wishlist"><Heart/></Link><Link href="/cart" aria-label="Cart"><ShoppingCart/></Link></div>
     </div></header>
