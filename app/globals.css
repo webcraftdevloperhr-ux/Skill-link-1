@@ -491,3 +491,10 @@ a[class*="bg-blue"],a[class*="bg-indigo"],a[class*="bg-cyan"],a[class*="bg-prima
  .market-product-price{gap:5px}.market-product-price strong{font-size:14px}
  .market-deals-head{gap:10px}.market-view-all{padding:10px 11px;font-size:11px}
 }
+
+
+/* Header logo refinement: compact lockup with balanced icon and wordmark */
+.market-brand{display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto;min-width:0;line-height:0}
+.market-brand img{display:block;width:220px!important;height:auto!important;max-height:46px;object-fit:contain;object-position:left center}
+@media(max-width:760px){.market-brand img{width:188px!important;max-height:40px}}
+@media(max-width:440px){.market-brand img{width:170px!important;max-height:37px}}
