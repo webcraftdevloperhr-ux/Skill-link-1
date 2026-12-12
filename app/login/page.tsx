@@ -1,21 +1,200 @@
 "use client";
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowLeft, ArrowRight, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, ShoppingBag } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-export default function LoginPage(){
- const [mode,setMode]=useState<"signin"|"signup">("signin");
- const [email,setEmail]=useState(""); const [password,setPassword]=useState(""); const [name,setName]=useState("");
- const [busy,setBusy]=useState(false); const [message,setMessage]=useState("");
- async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setMessage("");
-  try{const supabase=createClient();
-   if(mode==="signup"){
-    const {error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+"/auth/callback?next=%2Fcheckout"}});
-    if(error)throw error; setMessage("Account request received. Check your email to verify your address.");
-   }else{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;const next=new URLSearchParams(window.location.search).get("next")||"/account";location.href=next.startsWith("/")&&!next.startsWith("//")?next:"/account";}
-  }catch(err){setMessage(err instanceof Error?err.message:"Unable to continue. Check your Supabase setup.");}
-  finally{setBusy(false);}
- }
- async function reset(){if(!email){setMessage("Enter your email address first.");return;}setBusy(true);try{const {error}=await createClient().auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/account/reset-password"});if(error)throw error;setMessage("If the email is registered, a password reset link will arrive shortly.");}catch(err){setMessage(err instanceof Error?err.message:"Could not send reset email.");}finally{setBusy(false);}}
- return <main className="min-h-screen grid md:grid-cols-2 bg-[#f5f8ff]"><section className="hidden md:flex flex-col justify-between p-14 text-white" style={{background:"linear-gradient(145deg,#10265b,#2457d6)"}}><Link href="/" aria-label="SiteMarket home" className="inline-flex bg-white rounded-2xl p-2"><Image src="/sitemarket-logo.svg" alt="SiteMarket — Digital Product Hub" width={230} height={76} priority style={{width:"230px",height:"auto"}}/></Link><div><p className="uppercase tracking-[.2em] text-sm text-cyan-200">YOUR SPACE. YOUR NEXT IDEA.</p><h1 className="text-5xl font-black leading-tight mt-5">Discover. Create.<br/>Move forward.</h1><p className="mt-5 text-blue-100 max-w-md">One account to manage your purchases, explore your library and build your creator journey.</p></div><p className="text-sm text-blue-200">© SiteMarket</p></section><section className="flex items-center justify-center p-6"><div className="w-full max-w-md bg-white p-8 rounded-3xl shadow-xl shadow-blue-900/5 border border-blue-50"><Link href="/" aria-label="SiteMarket home" className="inline-flex bg-white rounded-xl p-1"><Image src="/sitemarket-logo.svg" alt="SiteMarket — Digital Product Hub" width={190} height={64} priority style={{width:"190px",height:"auto"}}/></Link><p className="text-xs font-bold tracking-[.18em] text-blue-600 mt-5">WELCOME TO SITEmARKET</p><h2 className="text-3xl font-black mt-2">{mode==="signin"?"Welcome back":"Create your account"}</h2><p className="text-slate-500 mt-2 text-sm">Access your account and pick up where you left off.</p><div className="flex bg-slate-100 p-1 rounded-xl mt-7"><button onClick={()=>setMode("signin")} className={"flex-1 p-2 rounded-lg text-sm font-bold "+(mode==="signin"?"bg-white shadow":"text-slate-500")}>Sign in</button><button onClick={()=>setMode("signup")} className={"flex-1 p-2 rounded-lg text-sm font-bold "+(mode==="signup"?"bg-white shadow":"text-slate-500")}>Create account</button></div><form onSubmit={submit} className="mt-6 space-y-4">{mode==="signup"&&<label className="block text-sm font-semibold">Enter your full name<input required value={name} onChange={e=>setName(e.target.value)} className="mt-2 w-full border rounded-xl p-3 outline-blue-500" placeholder="Enter your full name"/></label>}<label className="block text-sm font-semibold">Email address<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} className="mt-2 w-full border rounded-xl p-3 outline-blue-500" placeholder="you@example.com"/></label><label className="block text-sm font-semibold">Password<input required minLength={8} type="password" value={password} onChange={e=>setPassword(e.target.value)} className="mt-2 w-full border rounded-xl p-3 outline-blue-500" placeholder="Use at least 8 characters"/></label><button disabled={busy} className="w-full rounded-xl bg-blue-700 text-white font-bold p-3 disabled:opacity-50">{busy?"Please wait…":mode==="signin"?"Sign in":"Create account"}</button></form>{mode==="signin"&&<button onClick={reset} disabled={busy} className="text-sm text-blue-700 font-semibold mt-4">Forgot password?</button>}{message&&<p role="status" className="mt-4 text-sm text-blue-800 bg-blue-50 p-3 rounded-xl">{message}</p>}<p className="text-xs text-slate-400 mt-7">By continuing, you acknowledge our <Link className="underline" href="/legal/terms">Terms</Link> and <Link className="underline" href="/legal/privacy">Privacy Policy</Link>.</p></div></section></main>
+
+type Mode = "signin" | "signup" | "reset";
+type Feedback = { type: "success" | "error"; text: string } | null;
+
+function safeNextPath() {
+  const requested = new URLSearchParams(window.location.search).get("next") || "/account";
+  return requested.startsWith("/") && !requested.startsWith("//") ? requested : "/account";
+}
+
+export default function LoginPage() {
+  const [mode, setMode] = useState<Mode>("signin");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState<Feedback>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error") === "auth_callback") {
+      setFeedback({ type: "error", text: "The email link could not be verified. Please try again or request a new link." });
+    } else if (params.get("updated") === "1") {
+      setFeedback({ type: "success", text: "Your password has been updated. Sign in with your new password." });
+    }
+  }, []);
+
+  function changeMode(nextMode: Mode) {
+    setMode(nextMode);
+    setFeedback(null);
+    setPassword("");
+    setConfirmPassword("");
+  }
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setFeedback(null);
+
+    try {
+      const supabase = createClient();
+      const nextPath = safeNextPath();
+      const callbackUrl = (path: string) =>
+        `${window.location.origin}/auth/callback?next=${encodeURIComponent(path)}`;
+
+      if (mode === "reset") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: callbackUrl("/account/reset-password")
+        });
+        if (error) throw error;
+        setFeedback({
+          type: "success",
+          text: "If an account uses this email, a password reset link will be sent. Check your inbox."
+        });
+      } else if (mode === "signup") {
+        if (password.length < 8) throw new Error("Use a password with at least 8 characters.");
+        if (password !== confirmPassword) throw new Error("Your passwords do not match.");
+
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { display_name: name.trim() },
+            emailRedirectTo: callbackUrl(nextPath)
+          }
+        });
+        if (error) throw error;
+
+        if (data.session) {
+          window.location.assign(nextPath);
+          return;
+        }
+
+        setFeedback({
+          type: "success",
+          text: "Your account has been created. Open the confirmation email to verify your address, then sign in."
+        });
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        window.location.assign(nextPath);
+        return;
+      }
+    } catch (error) {
+      setFeedback({
+        type: "error",
+        text: error instanceof Error ? error.message : "Something went wrong. Please try again."
+      });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const title = mode === "signin" ? "Welcome back" : mode === "signup" ? "Create your account" : "Reset your password";
+  const description = mode === "signin"
+    ? "Sign in to continue to your purchases and creator workspace."
+    : mode === "signup"
+      ? "One account gives you access to products, downloads and seller tools."
+      : "Enter your email and we’ll send you a secure reset link.";
+
+  return (
+    <main className="sm-auth-page min-h-screen bg-[#f5f8ff] text-[#172b4d]">
+      <header className="sm-auth-header">
+        <div className="sm-auth-header-inner">
+          <Link href="/" aria-label="SiteMarket home">
+            <Image src="/sitemarket-logo.svg" alt="SiteMarket — Digital Product Hub" width={205} height={44} priority className="sm-auth-logo" />
+          </Link>
+          <Link href="/" className="sm-auth-back"><ArrowLeft size={16} /> Back to marketplace</Link>
+        </div>
+      </header>
+
+      <div className="sm-auth-main">
+        <section className="sm-auth-story">
+          <div className="sm-auth-story-top">
+            <span className="sm-auth-mark"><ShoppingBag size={19} /></span>
+            <span>THE DIGITAL PRODUCT HUB</span>
+          </div>
+          <div>
+            <p className="sm-auth-eyebrow">YOUR IDEAS START HERE</p>
+            <h1>Find your next<br /><span>great idea.</span></h1>
+            <p className="sm-auth-story-copy">Discover useful digital products, keep your purchases together and grow your work from one simple account.</p>
+          </div>
+          <div className="sm-auth-trust">
+            <span><ShieldCheck size={17} /> Secure account access</span>
+            <span><CheckCircle2 size={17} /> Your purchases in one place</span>
+          </div>
+          <div className="sm-auth-decoration sm-auth-decoration-one" />
+          <div className="sm-auth-decoration sm-auth-decoration-two" />
+        </section>
+
+        <section className="sm-auth-form-wrap">
+          <div className="sm-auth-card">
+            <div className="sm-auth-mobile-logo">
+              <Image src="/sitemarket-logo.svg" alt="SiteMarket" width={190} height={42} priority className="sm-auth-logo" />
+            </div>
+            <p className="sm-auth-kicker">{mode === "signin" ? "YOUR SITEmARKET ACCOUNT" : mode === "signup" ? "JOIN SITEmARKET" : "ACCOUNT SUPPORT"}</p>
+            <h2>{title}</h2>
+            <p className="sm-auth-description">{description}</p>
+
+            {mode !== "reset" && (
+              <div className="sm-auth-tabs" role="tablist" aria-label="Account access">
+                <button type="button" role="tab" aria-selected={mode === "signin"} className={mode === "signin" ? "active" : ""} onClick={() => changeMode("signin")}>Sign in</button>
+                <button type="button" role="tab" aria-selected={mode === "signup"} className={mode === "signup" ? "active" : ""} onClick={() => changeMode("signup")}>Create account</button>
+              </div>
+            )}
+
+            <form onSubmit={submit} className="sm-auth-fields">
+              {mode === "signup" && (
+                <label>
+                  Full name
+                  <span className="sm-auth-input"><input autoComplete="name" required value={name} onChange={event => setName(event.target.value)} placeholder="Enter your full name" /></span>
+                </label>
+              )}
+              <label>
+                Email address
+                <span className="sm-auth-input"><Mail size={17} /><input autoComplete="email" required type="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" /></span>
+              </label>
+              {mode !== "reset" && (
+                <label>
+                  Password
+                  <span className="sm-auth-input"><LockKeyhole size={17} /><input autoComplete={mode === "signup" ? "new-password" : "current-password"} required minLength={8} type={showPassword ? "text" : "password"} value={password} onChange={event => setPassword(event.target.value)} placeholder="At least 8 characters" /><button className="sm-auth-eye" type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(value => !value)}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></span>
+                </label>
+              )}
+              {mode === "signup" && (
+                <label>
+                  Confirm password
+                  <span className="sm-auth-input"><LockKeyhole size={17} /><input autoComplete="new-password" required minLength={8} type={showPassword ? "text" : "password"} value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} placeholder="Enter your password again" /></span>
+                </label>
+              )}
+
+              {mode === "signin" && (
+                <div className="sm-auth-forgot-row"><span>Welcome to SiteMarket</span><button type="button" onClick={() => changeMode("reset")}>Forgot password?</button></div>
+              )}
+
+              <button className="sm-auth-submit" type="submit" disabled={busy}>
+                {busy ? "Please wait…" : mode === "signin" ? "Sign in" : mode === "signup" ? "Create account" : "Send reset link"}
+                {!busy && <ArrowRight size={18} />}
+              </button>
+            </form>
+
+            {feedback && <p role={feedback.type === "error" ? "alert" : "status"} className={`sm-auth-feedback ${feedback.type}`}>{feedback.text}</p>}
+
+            {mode === "reset" && <button type="button" className="sm-auth-back-login" onClick={() => changeMode("signin")}><ArrowLeft size={16} /> Back to sign in</button>}
+
+            <p className="sm-auth-legal">By continuing, you agree to our <Link href="/legal/terms">Terms</Link> and <Link href="/legal/privacy">Privacy Policy</Link>.</p>
+          </div>
+        </section>
+      </div>
+      <footer className="sm-auth-footer">© {new Date().getFullYear()} SiteMarket. All rights reserved.</footer>
+    </main>
+  );
 }
