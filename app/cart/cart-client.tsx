@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import {useEffect,useMemo,useState} from "react";
 import {ArrowLeft,ArrowRight,CheckCircle2,Heart,LockKeyhole,PackageCheck,ShoppingBag,Sparkles,Trash2,X} from "lucide-react";
 type Item={slug:string;name:string;price:number;image:string;category:string};
@@ -12,7 +13,7 @@ export default function CartPage(){
  const save=(next:Item[])=>{setItems(next);try{localStorage.setItem("sitemarket_cart",JSON.stringify(next))}catch{setNotice("Your browser could not save cart changes.")}};
  const money=(n:number)=>"₹"+n.toLocaleString("en-IN");
  return <main className="sm-shop-page min-h-screen">
- <header className="sm-shop-header"><div className="sm-shop-header-inner"><Link href="/" className="sm-shop-brand"><span className="sm-shop-brand-mark"><ShoppingBag size={19}/></span><span>Site<span>Market</span></span></Link><nav className="sm-shop-nav"><Link href="/marketplace">Marketplace</Link><Link href="/wishlist"><Heart size={16}/> Wishlist</Link><Link href="/account">My account</Link></nav><Link href="/marketplace" className="sm-shop-back"><ArrowLeft size={15}/> Keep shopping</Link></div></header>
+ <header className="sm-shop-header"><div className="sm-shop-header-inner"><Link href="/" className="sm-shop-brand" aria-label="SiteMarket home"><Image src="/sitemarket-logo.svg" alt="SiteMarket — Digital Product Hub" width={190} height={40} priority className="sm-shop-logo"/></Link><nav className="sm-shop-nav"><Link href="/marketplace">Marketplace</Link><Link href="/wishlist"><Heart size={16}/> Wishlist</Link><Link href="/account">My account</Link></nav><Link href="/marketplace" className="sm-shop-back"><ArrowLeft size={15}/> Keep shopping</Link></div></header>
  <div className="sm-shop-container">
  <section className="sm-cart-hero sm-enter"><div><p className="sm-shop-eyebrow"><Sparkles size={14}/> YOUR SHOPPING SPACE</p><h1>Your cart<span>.</span></h1><p>Take one last look at the digital products you picked.</p></div><div className="sm-cart-hero-count"><span>{ready?items.length:"—"}</span><small>{items.length===1?"item in cart":"items in cart"}</small></div><div className="sm-cart-orb"/></section>
  <div className="sm-shop-breadcrumb"><Link href="/">Home</Link><span>/</span><span>Shopping cart</span></div>
