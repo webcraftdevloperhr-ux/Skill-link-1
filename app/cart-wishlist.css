@@ -88,3 +88,7 @@
 .sm-shop-empty-icon{animation:smFloat 4s ease-in-out infinite}
 @keyframes smFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.sm-enter,.sm-shop-empty-icon{animation:none!important}.sm-cart-item,.sm-wishlist-card{transition:none!important}}
+
+.sm-shop-brand{display:flex;align-items:center;flex:0 0 auto;line-height:0}
+.sm-shop-logo{display:block;width:190px!important;height:auto!important;max-height:42px;object-fit:contain;object-position:left center}
+@media(max-width:620px){.sm-shop-logo{width:165px!important;max-height:38px}}
